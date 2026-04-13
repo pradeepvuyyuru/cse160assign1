@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Assignment 1 - Paint</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #1a1a1a;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+      padding: 12px;
+    }
+    canvas {
+      border: 2px solid white;
+      cursor: crosshair;
+      display: block;
+    }
+    #left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    #sketch-area {
+      font-size: 11px;
+      color: #aaa;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    #sketch-area img {
+      width: 500px;
+      border: 1px solid #555;
+      border-radius: 3px;
+    }
+    #controls {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: 170px;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: bold;
+      border-bottom: 1px solid #444;
+      padding-bottom: 2px;
+      margin-top: 3px;
+    }
+    .btn-row { display: flex; gap: 3px; }
+    .btn-row button { flex: 1; font-size: 11px; padding: 3px 2px; }
+    button {
+      padding: 4px 8px;
+      cursor: pointer;
+      background: #333;
+      color: white;
+      border: 1px solid #666;
+      border-radius: 3px;
+      font-size: 11px;
+    }
+    button.active { background: #0077cc; border-color: #0099ff; }
+    .slider-row { display: flex; flex-direction: column; gap: 0px; }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #bbb;
+    }
+    input[type=range] { width: 100%; height: 12px; }
+    #awesome-note {
+      font-size: 10px;
+      color: #888;
+      border: 1px solid #444;
+      padding: 4px;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body onload="main()">
+
+  <div id="left">
+    <canvas id="webgl" width="500" height="500">
+      Please use a browser that supports canvas
+    </canvas>
+  </div>
+
+  <div id="controls">
+
+    <div class="section-label">Brush Type</div>
+    <div class="btn-row">
+      <button id="btn-point" class="active" onclick="selectShape('point')">Point</button>
+      <button id="btn-triangle" onclick="selectShape('triangle')">Triangle</button>
+      <button id="btn-circle" onclick="selectShape('circle')">Circle</button>
+    </div>
+
+    <div class="section-label">Circle Segments</div>
+    <div class="slider-row">
+      <div class="slider-top"><span>Segments</span><span id="seg-val">10</span></div>
+      <input type="range" id="slider-seg" min="3" max="50" value="10"
+        oninput="g_segments = parseInt(this.value); document.getElementById('seg-val').innerText = this.value;">
+    </div>
+
+    <div class="section-label">Brush Size</div>
+    <div class="slider-row">
+      <div class="slider-top"><span>Size</span><span id="size-val">10</span></div>
+      <input type="range" id="slider-size" min="1" max="80" value="10"
+        oninput="g_size = parseFloat(this.value); document.getElementById('size-val').innerText = this.value;">
+    </div>
+
+    <div class="section-label">Color</div>
+    <div class="slider-row">
+      <div class="slider-top"><span>R</span><span id="r-val">1.00</span></div>
+      <input type="range" id="slider-r" min="0" max="100" value="100"
+        oninput="g_color[0] = this.value/100; document.getElementById('r-val').innerText = (this.value/100).toFixed(2);">
+    </div>
+    <div class="slider-row">
+      <div class="slider-top"><span>G</span><span id="g-val">1.00</span></div>
+      <input type="range" id="slider-g" min="0" max="100" value="100"
+        oninput="g_color[1] = this.value/100; document.getElementById('g-val').innerText = (this.value/100).toFixed(2);">
+    </div>
+    <div class="slider-row">
+      <div class="slider-top"><span>B</span><span id="b-val">1.00</span></div>
+      <input type="range" id="slider-b" min="0" max="100" value="100"
+        oninput="g_color[2] = this.value/100; document.getElementById('b-val').innerText = (this.value/100).toFixed(2);">
+    </div>
+    <div class="slider-row">
+      <div class="slider-top"><span>Alpha</span><span id="a-val">0.70</span></div>
+      <input type="range" id="slider-a" min="0" max="100" value="70"
+        oninput="g_color[3] = this.value/100; document.getElementById('a-val').innerText = (this.value/100).toFixed(2);">
+    </div>
+
+    <div class="section-label">Actions</div>
+    <button onclick="clearCanvas()">Clear</button>
+    <button onclick="drawPVPicture()">Draw PV Picture</button>
+
+    <div id="awesome-note">
+      Alpha slider makes colors transparent — paint over existing strokes to blend them.
+    </div>
+
+  </div>
+
+  <div id="sketch-area">
+    <span>Reference sketch:</span>
+    <img src="sketch.JPG" alt="hand drawn sketch">
+  </div>
+
+  <script src="lib/webgl-utils.js"></script>
+  <script src="lib/webgl-debug.js"></script>
+  <script src="lib/cuon-utils.js"></script>
+  <script src="src/Point.js"></script>
+  <script src="src/Triangle.js"></script>
+  <script src="src/Circle.js"></script>
+  <script src="asg1.js"></script>
+
+</body>
+</html>
